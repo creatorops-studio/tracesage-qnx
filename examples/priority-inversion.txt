@@ -1,0 +1,44 @@
+TRACEPRINTER version 1.02
+-- HEADER FILE INFORMATION --
+TRACE_SYSNAME:: QNX
+TRACE_SYS_RELEASE:: 8.0.0
+TRACE_SYS_VERSION:: 2026/01/01-00:00:00EDT
+TRACE_CYCLES_PER_SEC: 1000000000
+TRACE_CPU_NUM: 1
+TRACE_DATE: 2026-01-01 00:00:00
+TRACE_TRACELOGGER_ARGS: -w -s 3 -f run.kev
+TRACE_SYNTHETIC_SCENARIO: priority-inversion
+-- KERNEL EVENTS --
+t:0x10000000 CPU:00 PROCESS         :PROCCREATE_NAME    ppid:1 pid:200 name:controller
+t:0x10000000 CPU:00 THREAD          :THREADY            pid:200 tid:1 priority:50 policy:8
+t:0x100186a0 CPU:00 THREAD          :THRUNNING          pid:200 tid:1 priority:50 policy:8
+t:0x100927c0 CPU:00 THREAD          :THSTOPPED          pid:200 tid:1 priority:50 policy:8
+t:0x100927c0 CPU:00 THREAD          :THREADY            pid:200 tid:2 priority:20 policy:8
+t:0x100aae60 CPU:00 THREAD          :THRUNNING          pid:200 tid:2 priority:20 policy:8
+t:0x10124f80 CPU:00 THREAD          :THSTOPPED          pid:200 tid:2 priority:20 policy:8
+t:0x10124f80 CPU:00 THREAD          :THREADY            pid:200 tid:3 priority:10 policy:8
+t:0x1013d620 CPU:00 THREAD          :THRUNNING          pid:200 tid:3 priority:10 policy:8
+t:0x101b7740 CPU:00 THREAD          :THSTOPPED          pid:200 tid:3 priority:10 policy:8
+t:0x101b7740 CPU:00 THREAD          :THRUNNING          pid:200 tid:3 priority:10 policy:8
+t:0x101e8480 CPU:00 THREAD          :THREADY            pid:200 tid:1 priority:50 policy:8
+t:0x101f47d0 CPU:00 THREAD          :THMUTEX            pid:200 tid:1 priority:50 policy:8
+t:0x10200b20 CPU:00 THREAD          :THSTOPPED          pid:200 tid:3 priority:10 policy:8
+t:0x10200b20 CPU:00 THREAD          :THRUNNING          pid:200 tid:2 priority:20 policy:8
+t:0x1c0bcd20 CPU:00 THREAD          :THSTOPPED          pid:200 tid:2 priority:20 policy:8
+t:0x1c0bcd20 CPU:00 THREAD          :THRUNNING          pid:200 tid:3 priority:10 policy:8
+t:0x1c136e40 CPU:00 THREAD          :THSTOPPED          pid:200 tid:3 priority:10 policy:8
+t:0x1c136e40 CPU:00 THREAD          :THRUNNING          pid:200 tid:1 priority:50 policy:8
+t:0x1c1988c0 CPU:00 THREAD          :THSTOPPED          pid:200 tid:1 priority:50 policy:8
+t:0x1c1988c0 CPU:00 THREAD          :THRUNNING          pid:200 tid:3 priority:10 policy:8
+t:0x1c1b0f60 CPU:00 THREAD          :THREADY            pid:200 tid:1 priority:50 policy:8
+t:0x1c1bd2b0 CPU:00 THREAD          :THMUTEX            pid:200 tid:1 priority:50 policy:8
+t:0x1c1bd2b0 CPU:00 THREAD          :THSTOPPED          pid:200 tid:3 priority:10 policy:8
+t:0x1c1bd2b0 CPU:00 THREAD          :THRUNNING          pid:200 tid:2 priority:20 policy:8
+t:0x1c681df0 CPU:00 THREAD          :THSTOPPED          pid:200 tid:2 priority:20 policy:8
+t:0x1c681df0 CPU:00 THREAD          :THRUNNING          pid:200 tid:3 priority:10 policy:8
+t:0x1c6b2b30 CPU:00 THREAD          :THSTOPPED          pid:200 tid:3 priority:10 policy:8
+t:0x1c6b2b30 CPU:00 THREAD          :THRUNNING          pid:200 tid:1 priority:50 policy:8
+t:0x1c6fbf10 CPU:00 THREAD          :THSTOPPED          pid:200 tid:1 priority:50 policy:8
+t:0x1c6fbf10 CPU:00 THREAD          :THDESTROY          pid:200 tid:1 priority:50 policy:8
+t:0x1c6fbf10 CPU:00 THREAD          :THDESTROY          pid:200 tid:2 priority:20 policy:8
+t:0x1c6fbf10 CPU:00 THREAD          :THDESTROY          pid:200 tid:3 priority:10 policy:8

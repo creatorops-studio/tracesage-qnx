@@ -1,0 +1,87 @@
+{
+  "source_file": "demo: synthetic priority-inversion findings",
+  "trace_origin": "synthetic",
+  "cycles_per_sec": 2500000000,
+  "cpu_count": 1,
+  "total_events": 18432,
+  "findings": [
+    {
+      "id": "PI-001",
+      "type": "priority-inversion",
+      "severity": "high",
+      "title": "Priority inversion: control thread blocked by logger",
+      "summary": "High-priority control thread (priority 20) was READY for 1840 us while low-priority logger thread (priority 10) kept running.",
+      "thread": {
+        "name": "control",
+        "pid": 3,
+        "priority": 20,
+        "tid": 2
+      },
+      "metrics": {
+        "high_pid": 3,
+        "high_priority": 20,
+        "high_tid": 2,
+        "low_pid": 4,
+        "low_priority": 10,
+        "low_tid": 1,
+        "ready_wait_us": 1840
+      },
+      "evidence": [
+        "t=0x0000000000001234: control thread (pid 3, tid 2, priority 20) entered THREADY",
+        "t=0x0000000000002a10: logger thread (pid 4, tid 1, priority 10) still THRUNNING; control thread still READY",
+        "t=0x0000000000003c88: logger thread entered THMUTEX state 12 us before the control thread became READY",
+        "No mutex id is recorded by traceprinter for THMUTEX events, so the blocking mutex is not identified by the trace itself."
+      ],
+      "explanation": "This is a classic priority inversion: a priority 20 thread (control (pid 3, tid 2)) was READY to run for 1,840 us but a priority 10 thread kept running instead. The trace does not identify which mutex the low-priority thread holds (traceprinter records THMUTEX without a mutex id), so the blocking mutex must be confirmed from the code \u2014 the evidence below shows the thread that was in the mutex-wait state. On QNX the scheduler is strictly priority-preemptive, so the high-priority thread cannot preempt a lower-priority thread that is already running \u2014 it can only wait until that thread blocks or gives up the CPU. While the low-priority thread is itself preempted by medium-priority threads, the high-priority thread stays blocked, and the delay becomes unbounded.",
+      "fix": [
+        "Enable priority inheritance on the mutex: create it with pthread_mutexattr_setprotocol(&attr, PTHREAD_PRIO_INHERIT) so the holder is temporarily boosted to the waiter's priority.",
+        "Shorten the critical section: move any blocking call, logging, or message-passing out of the code that runs while the mutex is held.",
+        "Check whether medium-priority threads are preempting the mutex holder \u2014 if so, raise the holder's priority or lower theirs so the critical section finishes promptly.",
+        "If the shared data allows it, replace the mutex with a lock-free pattern (single-producer queue, atomic flag) to remove the blocking entirely."
+      ],
+      "explanation_source": "rule-based"
+    },
+    {
+      "id": "RL-001",
+      "type": "ready-latency",
+      "severity": "medium",
+      "title": "READY-to-RUNNING latency over budget for control thread",
+      "summary": "Control thread READY-to-RUNNING delay: p95 240 us, worst case 1840 us, against a 500 us budget.",
+      "thread": {
+        "name": "control",
+        "pid": 3,
+        "priority": 20,
+        "tid": 2
+      },
+      "metrics": {
+        "max_us": 1840,
+        "p50_us": 18,
+        "p95_us": 240,
+        "threshold_us": 500
+      },
+      "evidence": [
+        "p95 READY-to-RUNNING latency 240 us over 312 samples",
+        "Worst case 1840 us coincides with finding PI-001 (same blocked interval)"
+      ],
+      "explanation": "Thread control (pid 3, tid 2) took too long to get the CPU after becoming READY: p95 240 us, worst case 1,840 us, 3.7x the 500 us budget. On a real-time system this is a missed deadline in the making \u2014 the work was ready, but higher-priority runnable threads, interrupt handling, or a saturated CPU kept it waiting. The p95 (not just the worst case) is high, so this is a systematic delay, not a one-off spike.",
+      "fix": [
+        "List the threads that were RUNNING during the worst delays (see the evidence) and check their priorities: a thread that should be lower than this one may be running at too high a priority.",
+        "If the CPU is saturated, move the thread to its own core with a runmask, or use adaptive partitioning to guarantee it a CPU share.",
+        "Shorten the work done by higher-priority threads between wake-up and completion \u2014 split long computations so the scheduler gets a chance to run this thread.",
+        "If the delay comes from interrupts, see the interrupt-latency findings: move work out of ISRs into a thread that runs at a controlled priority."
+      ],
+      "explanation_source": "rule-based"
+    }
+  ],
+  "stats": {
+    "processes_seen": 3,
+    "ready_latency_us": {
+      "max": 1840,
+      "p50": 18,
+      "p95": 240
+    },
+    "threads_seen": 6
+  },
+  "warnings": [],
+  "generated_at": "2026-12-04T15:50:00+00:00"
+}

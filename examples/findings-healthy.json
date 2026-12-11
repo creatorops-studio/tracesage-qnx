@@ -1,0 +1,1 @@
+{"cpu_count":1,"cycles_per_sec":2500000000,"findings":[],"generated_at":"2026-12-04T15:50:00+00:00","source_file":"examples/healthy.txt (synthetic)","stats":{"processes_seen":2,"ready_latency_us":{"max":96,"p50":12,"p95":48},"threads_seen":4},"total_events":9210,"trace_origin":"synthetic","warnings":[]}

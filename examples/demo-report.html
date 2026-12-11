@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceSage report — demo: synthetic priority-inversion findings</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+margin:0 auto;max-width:960px;padding:24px;color:#1a1a1a;background:#fff}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:32px 0 8px}
+p.sub{color:#555;margin:0 0 16px}.meta{color:#555;font-size:14px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.card{border:1px solid #ddd;border-radius:8px;padding:12px 16px;min-width:110px}
+.card b{font-size:24px;display:block}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;
+font-size:13px;font-weight:700;color:#fff}
+.critical{background:#b00020}.high{background:#d35400}.medium{background:#b7791f}
+.low{background:#2e7d32}.info{background:#555}
+.finding{border:1px solid #ddd;border-left:6px solid #888;border-radius:8px;
+padding:16px;margin:16px 0}
+.finding.critical{border-left-color:#b00020}.finding.high{border-left-color:#d35400}
+.finding.medium{border-left-color:#b7791f}.finding.low{border-left-color:#2e7d32}
+.finding.info{border-left-color:#555}
+.finding h3{margin:0 0 6px;font-size:18px}
+table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #ddd;
+padding:6px 10px;text-align:left;font-size:14px}th{background:#f2f2f2}
+ul{margin:8px 0}li{margin:4px 0}
+.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.bar-label{width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:14px;background:#2e7d32;border-radius:3px;min-width:2px}
+.bar-value{color:#555;white-space:nowrap}
+.source{font-size:13px;color:#555}
+.warn{background:#fff3cd;border:1px solid #e6c200;border-radius:8px;padding:12px;margin:16px 0}
+.ok{background:#e8f5e9;border:1px solid #2e7d32;border-radius:8px;padding:16px;margin:16px 0}
+footer{color:#777;font-size:13px;margin-top:32px;border-top:1px solid #ddd;padding-top:12px}
+</style></head>
+<body>
+<h1>TraceSage for QNX — analysis report</h1>
+<p class="sub">Host-side analysis of a QNX 8.0 kernel trace (traceprinter text output).</p>
+<p class="meta">Source: demo: synthetic priority-inversion findings &middot; Synthetic sample trace
+&middot; 18,432 events &middot; 1 CPU(s)
+&middot; Generated: 2026-12-04T15:50:00+00:00 &middot; Explanations: rule-based</p>
+<div class="cards"><div class="card"><b>0</b>Critical</div><div class="card"><b>1</b>High</div><div class="card"><b>1</b>Medium</div><div class="card"><b>0</b>Low</div><div class="card"><b>0</b>Info</div></div>
+<p><strong>2 finding(s)</strong>, worst severity:
+<span class="badge high">High</span></p>
+
+<h2>Trace statistics</h2><table><tr><td>processes_seen</td><td>3</td></tr><tr><td>ready_latency_us</td><td>{&#x27;max&#x27;: 1840, &#x27;p50&#x27;: 18, &#x27;p95&#x27;: 240}</td></tr><tr><td>threads_seen</td><td>6</td></tr></table>
+<h2>Worst latencies</h2>
+<div class="bar-row"><span class="bar-label">PI-001 — Priority inversion: control thread blocked by logger</span><span class="bar" style="width:320px"></span><span class="bar-value">1,840 us</span></div>
+<div class="bar-row"><span class="bar-label">RL-001 — READY-to-RUNNING latency over budget for control thread</span><span class="bar" style="width:320px"></span><span class="bar-value">1,840 us</span></div>
+<section class="finding high">
+<h3>PI-001 — Priority inversion: control thread blocked by logger
+<span class="badge high">High</span></h3>
+<p class="meta">Thread: name control, pid 3, tid 2, priority 20</p>
+<p>High-priority control thread (priority 20) was READY for 1840 us while low-priority logger thread (priority 10) kept running.</p>
+<table><tr><th>Metric</th><th>Value</th></tr><tr><td>high_pid</td><td>3</td></tr><tr><td>high_priority</td><td>20</td></tr><tr><td>high_tid</td><td>2</td></tr><tr><td>low_pid</td><td>4</td></tr><tr><td>low_priority</td><td>10</td></tr><tr><td>low_tid</td><td>1</td></tr><tr><td>ready_wait_us</td><td>1840</td></tr></table>
+<h4>Evidence</h4><ul><li>t=0x0000000000001234: control thread (pid 3, tid 2, priority 20) entered THREADY</li><li>t=0x0000000000002a10: logger thread (pid 4, tid 1, priority 10) still THRUNNING; control thread still READY</li><li>t=0x0000000000003c88: logger thread entered THMUTEX state 12 us before the control thread became READY</li><li>No mutex id is recorded by traceprinter for THMUTEX events, so the blocking mutex is not identified by the trace itself.</li></ul>
+<h4>Explanation</h4>
+<p>This is a classic priority inversion: a priority 20 thread (control (pid 3, tid 2)) was READY to run for 1,840 us but a priority 10 thread kept running instead. The trace does not identify which mutex the low-priority thread holds (traceprinter records THMUTEX without a mutex id), so the blocking mutex must be confirmed from the code — the evidence below shows the thread that was in the mutex-wait state. On QNX the scheduler is strictly priority-preemptive, so the high-priority thread cannot preempt a lower-priority thread that is already running — it can only wait until that thread blocks or gives up the CPU. While the low-priority thread is itself preempted by medium-priority threads, the high-priority thread stays blocked, and the delay becomes unbounded.</p>
+<p class="source">Explanation by built-in rules (offline)</p>
+<h4>Suggested fix</h4><ol><li>Enable priority inheritance on the mutex: create it with pthread_mutexattr_setprotocol(&amp;attr, PTHREAD_PRIO_INHERIT) so the holder is temporarily boosted to the waiter&#x27;s priority.</li><li>Shorten the critical section: move any blocking call, logging, or message-passing out of the code that runs while the mutex is held.</li><li>Check whether medium-priority threads are preempting the mutex holder — if so, raise the holder&#x27;s priority or lower theirs so the critical section finishes promptly.</li><li>If the shared data allows it, replace the mutex with a lock-free pattern (single-producer queue, atomic flag) to remove the blocking entirely.</li></ol>
+</section>
+
+<section class="finding medium">
+<h3>RL-001 — READY-to-RUNNING latency over budget for control thread
+<span class="badge medium">Medium</span></h3>
+<p class="meta">Thread: name control, pid 3, tid 2, priority 20</p>
+<p>Control thread READY-to-RUNNING delay: p95 240 us, worst case 1840 us, against a 500 us budget.</p>
+<table><tr><th>Metric</th><th>Value</th></tr><tr><td>max_us</td><td>1840</td></tr><tr><td>p50_us</td><td>18</td></tr><tr><td>p95_us</td><td>240</td></tr><tr><td>threshold_us</td><td>500</td></tr></table>
+<h4>Evidence</h4><ul><li>p95 READY-to-RUNNING latency 240 us over 312 samples</li><li>Worst case 1840 us coincides with finding PI-001 (same blocked interval)</li></ul>
+<h4>Explanation</h4>
+<p>Thread control (pid 3, tid 2) took too long to get the CPU after becoming READY: p95 240 us, worst case 1,840 us, 3.7x the 500 us budget. On a real-time system this is a missed deadline in the making — the work was ready, but higher-priority runnable threads, interrupt handling, or a saturated CPU kept it waiting. The p95 (not just the worst case) is high, so this is a systematic delay, not a one-off spike.</p>
+<p class="source">Explanation by built-in rules (offline)</p>
+<h4>Suggested fix</h4><ol><li>List the threads that were RUNNING during the worst delays (see the evidence) and check their priorities: a thread that should be lower than this one may be running at too high a priority.</li><li>If the CPU is saturated, move the thread to its own core with a runmask, or use adaptive partitioning to guarantee it a CPU share.</li><li>Shorten the work done by higher-priority threads between wake-up and completion — split long computations so the scheduler gets a chance to run this thread.</li><li>If the delay comes from interrupts, see the interrupt-latency findings: move work out of ISRs into a thread that runs at a controlled priority.</li></ol>
+</section>
+<footer>TraceSage for QNX — built for the QNX Global Hackathon 2026
+(Developer Tooling &amp; Host Tools). Explanations labelled "Gemini" came
+from the Gemini API; "built-in rules" explanations were generated offline
+with no network and no API key. Findings are only as good as the trace:
+a trace captured without <code>tracelogger -w</code> carries no thread
+priorities, so the priority-inversion detector cannot run on it.</footer>
+</body></html>

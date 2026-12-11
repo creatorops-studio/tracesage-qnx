@@ -1,0 +1,33 @@
+# TraceSage for QNX — files that must NOT go into the public repo.
+# Added 2026-12-10 (closer agent, QA finding F15).
+
+# Python bytecode / caches (created by running the test suite)
+__pycache__/
+*.pyc
+*.pyo
+
+# Local virtual environment
+.venv/
+
+# QA run outputs (evidence, not part of the submission)
+qa-runs/
+
+# Scratch dir for test temp files when /tmp is too small (see README,
+# "Project status" — run tests with TMPDIR=$PWD/.test-tmp)
+.test-tmp/
+
+# Packaging artefacts
+*.egg-info/
+build/
+dist/
+
+# Internal team notes (Vietnamese) — not part of the public submission
+# (QA finding F19, fixed 2026-12-10). A stray `git add .` must not
+# publish the team's working notes to the public repo.
+TEAM.md
+DECISION.md
+QA-REPORT.md
+QA-REPORT-2.md
+VIDEO-SCRIPT.md
+SUBMISSION-CHECKLIST.md
+DEVPOST-DRAFT.md

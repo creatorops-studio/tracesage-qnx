@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracesage-qnx"
+version = "0.1.0"
+description = "Host-side analyzer for QNX 8.0 kernel traces — finds scheduling problems and explains them in plain language."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+# No third-party dependencies: offline mode and the Gemini layer both use
+# only the Python standard library.
+dependencies = []
+
+[project.scripts]
+tracesage = "tracesage.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

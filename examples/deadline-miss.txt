@@ -1,0 +1,52 @@
+TRACEPRINTER version 1.02
+-- HEADER FILE INFORMATION --
+TRACE_SYSNAME:: QNX
+TRACE_SYS_RELEASE:: 8.0.0
+TRACE_SYS_VERSION:: 2026/01/01-00:00:00EDT
+TRACE_CYCLES_PER_SEC: 1000000000
+TRACE_CPU_NUM: 1
+TRACE_DATE: 2026-01-01 00:00:00
+TRACE_TRACELOGGER_ARGS: -w -s 3 -f run.kev
+TRACE_SYNTHETIC_SCENARIO: deadline-miss
+-- KERNEL EVENTS --
+t:0x10000000 CPU:00 PROCESS         :PROCCREATE_NAME    ppid:1 pid:300 name:rt-app
+t:0x10000000 CPU:00 THREAD          :THREADY            pid:300 tid:1 priority:50 policy:8
+t:0x100186a0 CPU:00 THREAD          :THRUNNING          pid:300 tid:2 priority:60 policy:8
+t:0x10b8a1a0 CPU:00 THREAD          :THSTOPPED          pid:300 tid:2 priority:60 policy:8
+t:0x10b8a1a0 CPU:00 THREAD          :THRUNNING          pid:300 tid:1 priority:50 policy:8
+t:0x10bebc20 CPU:00 THREAD          :THSTOPPED          pid:300 tid:1 priority:50 policy:8
+t:0x10bebc20 CPU:00 THREAD          :THREADY            pid:300 tid:1 priority:50 policy:8
+t:0x10c042c0 CPU:00 THREAD          :THRUNNING          pid:300 tid:2 priority:60 policy:8
+t:0x11775dc0 CPU:00 THREAD          :THSTOPPED          pid:300 tid:2 priority:60 policy:8
+t:0x11775dc0 CPU:00 THREAD          :THRUNNING          pid:300 tid:1 priority:50 policy:8
+t:0x117d7840 CPU:00 THREAD          :THSTOPPED          pid:300 tid:1 priority:50 policy:8
+t:0x117d7840 CPU:00 THREAD          :THREADY            pid:300 tid:1 priority:50 policy:8
+t:0x117efee0 CPU:00 THREAD          :THRUNNING          pid:300 tid:2 priority:60 policy:8
+t:0x123619e0 CPU:00 THREAD          :THSTOPPED          pid:300 tid:2 priority:60 policy:8
+t:0x123619e0 CPU:00 THREAD          :THRUNNING          pid:300 tid:1 priority:50 policy:8
+t:0x123c3460 CPU:00 THREAD          :THSTOPPED          pid:300 tid:1 priority:50 policy:8
+t:0x123c3460 CPU:00 THREAD          :THREADY            pid:300 tid:1 priority:50 policy:8
+t:0x123dbb00 CPU:00 THREAD          :THRUNNING          pid:300 tid:2 priority:60 policy:8
+t:0x12f4d600 CPU:00 THREAD          :THSTOPPED          pid:300 tid:2 priority:60 policy:8
+t:0x12f4d600 CPU:00 THREAD          :THRUNNING          pid:300 tid:1 priority:50 policy:8
+t:0x12faf080 CPU:00 THREAD          :THSTOPPED          pid:300 tid:1 priority:50 policy:8
+t:0x12faf080 CPU:00 THREAD          :THREADY            pid:300 tid:1 priority:50 policy:8
+t:0x12fc7720 CPU:00 THREAD          :THRUNNING          pid:300 tid:2 priority:60 policy:8
+t:0x13b39220 CPU:00 THREAD          :THSTOPPED          pid:300 tid:2 priority:60 policy:8
+t:0x13b39220 CPU:00 THREAD          :THRUNNING          pid:300 tid:1 priority:50 policy:8
+t:0x13b9aca0 CPU:00 THREAD          :THSTOPPED          pid:300 tid:1 priority:50 policy:8
+t:0x13b9aca0 CPU:00 THREAD          :THREADY            pid:300 tid:1 priority:50 policy:8
+t:0x13bb3340 CPU:00 THREAD          :THRUNNING          pid:300 tid:2 priority:60 policy:8
+t:0x14724e40 CPU:00 THREAD          :THSTOPPED          pid:300 tid:2 priority:60 policy:8
+t:0x14724e40 CPU:00 THREAD          :THRUNNING          pid:300 tid:1 priority:50 policy:8
+t:0x147868c0 CPU:00 THREAD          :THSTOPPED          pid:300 tid:1 priority:50 policy:8
+t:0x147868c0 CPU:00 INT_ENTR        :7                 
+t:0x14849dc0 CPU:00 INT_EXIT        :7                 
+t:0x14849dc0 CPU:00 INT_ENTR        :7                 
+t:0x1484d858 CPU:00 INT_EXIT        :7                 
+t:0x1484d858 CPU:00 INT_ENTR        :7                 
+t:0x148512f0 CPU:00 INT_EXIT        :7                 
+t:0x148512f0 CPU:00 INT_ENTR        :7                 
+t:0x14854d88 CPU:00 INT_EXIT        :7                 
+t:0x14854d88 CPU:00 THREAD          :THDESTROY          pid:300 tid:1 priority:50 policy:8
+t:0x14854d88 CPU:00 THREAD          :THDESTROY          pid:300 tid:2 priority:60 policy:8

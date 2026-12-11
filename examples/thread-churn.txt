@@ -1,0 +1,136 @@
+TRACEPRINTER version 1.02
+-- HEADER FILE INFORMATION --
+TRACE_SYSNAME:: QNX
+TRACE_SYS_RELEASE:: 8.0.0
+TRACE_SYS_VERSION:: 2026/01/01-00:00:00EDT
+TRACE_CYCLES_PER_SEC: 1000000000
+TRACE_CPU_NUM: 1
+TRACE_DATE: 2026-01-01 00:00:00
+TRACE_TRACELOGGER_ARGS: -w -s 3 -f run.kev
+TRACE_SYNTHETIC_SCENARIO: thread-churn
+-- KERNEL EVENTS --
+t:0x10000000 CPU:00 PROCESS         :PROCCREATE_NAME    ppid:1 pid:400 name:worker-pool
+t:0x10000000 CPU:00 THREAD          :THREADY            pid:400 tid:1 priority:50 policy:8
+t:0x100186a0 CPU:00 THREAD          :THRUNNING          pid:400 tid:1 priority:50 policy:8
+t:0x100186a0 CPU:00 THREAD          :THCREATE           pid:400 tid:100 priority:10 policy:8
+t:0x100249f0 CPU:00 THREAD          :THREADY            pid:400 tid:100 priority:10 policy:8
+t:0x10030d40 CPU:00 THREAD          :THRUNNING          pid:400 tid:100 priority:10 policy:8
+t:0x10055730 CPU:00 THREAD          :THDESTROY          pid:400 tid:100 priority:10 policy:8
+t:0x10ea38f0 CPU:00 THREAD          :THCREATE           pid:400 tid:101 priority:10 policy:8
+t:0x10eafc40 CPU:00 THREAD          :THREADY            pid:400 tid:101 priority:10 policy:8
+t:0x10ebbf90 CPU:00 THREAD          :THRUNNING          pid:400 tid:101 priority:10 policy:8
+t:0x10ee0980 CPU:00 THREAD          :THDESTROY          pid:400 tid:101 priority:10 policy:8
+t:0x11d2eb40 CPU:00 THREAD          :THCREATE           pid:400 tid:102 priority:10 policy:8
+t:0x11d3ae90 CPU:00 THREAD          :THREADY            pid:400 tid:102 priority:10 policy:8
+t:0x11d471e0 CPU:00 THREAD          :THRUNNING          pid:400 tid:102 priority:10 policy:8
+t:0x11d6bbd0 CPU:00 THREAD          :THDESTROY          pid:400 tid:102 priority:10 policy:8
+t:0x12bb9d90 CPU:00 THREAD          :THCREATE           pid:400 tid:103 priority:10 policy:8
+t:0x12bc60e0 CPU:00 THREAD          :THREADY            pid:400 tid:103 priority:10 policy:8
+t:0x12bd2430 CPU:00 THREAD          :THRUNNING          pid:400 tid:103 priority:10 policy:8
+t:0x12bf6e20 CPU:00 THREAD          :THDESTROY          pid:400 tid:103 priority:10 policy:8
+t:0x13a44fe0 CPU:00 THREAD          :THCREATE           pid:400 tid:104 priority:10 policy:8
+t:0x13a51330 CPU:00 THREAD          :THREADY            pid:400 tid:104 priority:10 policy:8
+t:0x13a5d680 CPU:00 THREAD          :THRUNNING          pid:400 tid:104 priority:10 policy:8
+t:0x13a82070 CPU:00 THREAD          :THDESTROY          pid:400 tid:104 priority:10 policy:8
+t:0x148d0230 CPU:00 THREAD          :THCREATE           pid:400 tid:105 priority:10 policy:8
+t:0x148dc580 CPU:00 THREAD          :THREADY            pid:400 tid:105 priority:10 policy:8
+t:0x148e88d0 CPU:00 THREAD          :THRUNNING          pid:400 tid:105 priority:10 policy:8
+t:0x1490d2c0 CPU:00 THREAD          :THDESTROY          pid:400 tid:105 priority:10 policy:8
+t:0x1575b480 CPU:00 THREAD          :THCREATE           pid:400 tid:106 priority:10 policy:8
+t:0x157677d0 CPU:00 THREAD          :THREADY            pid:400 tid:106 priority:10 policy:8
+t:0x15773b20 CPU:00 THREAD          :THRUNNING          pid:400 tid:106 priority:10 policy:8
+t:0x15798510 CPU:00 THREAD          :THDESTROY          pid:400 tid:106 priority:10 policy:8
+t:0x165e66d0 CPU:00 THREAD          :THCREATE           pid:400 tid:107 priority:10 policy:8
+t:0x165f2a20 CPU:00 THREAD          :THREADY            pid:400 tid:107 priority:10 policy:8
+t:0x165fed70 CPU:00 THREAD          :THRUNNING          pid:400 tid:107 priority:10 policy:8
+t:0x16623760 CPU:00 THREAD          :THDESTROY          pid:400 tid:107 priority:10 policy:8
+t:0x17471920 CPU:00 THREAD          :THCREATE           pid:400 tid:108 priority:10 policy:8
+t:0x1747dc70 CPU:00 THREAD          :THREADY            pid:400 tid:108 priority:10 policy:8
+t:0x17489fc0 CPU:00 THREAD          :THRUNNING          pid:400 tid:108 priority:10 policy:8
+t:0x174ae9b0 CPU:00 THREAD          :THDESTROY          pid:400 tid:108 priority:10 policy:8
+t:0x182fcb70 CPU:00 THREAD          :THCREATE           pid:400 tid:109 priority:10 policy:8
+t:0x18308ec0 CPU:00 THREAD          :THREADY            pid:400 tid:109 priority:10 policy:8
+t:0x18315210 CPU:00 THREAD          :THRUNNING          pid:400 tid:109 priority:10 policy:8
+t:0x18339c00 CPU:00 THREAD          :THDESTROY          pid:400 tid:109 priority:10 policy:8
+t:0x19187dc0 CPU:00 THREAD          :THCREATE           pid:400 tid:110 priority:10 policy:8
+t:0x19194110 CPU:00 THREAD          :THREADY            pid:400 tid:110 priority:10 policy:8
+t:0x191a0460 CPU:00 THREAD          :THRUNNING          pid:400 tid:110 priority:10 policy:8
+t:0x191c4e50 CPU:00 THREAD          :THDESTROY          pid:400 tid:110 priority:10 policy:8
+t:0x1a013010 CPU:00 THREAD          :THCREATE           pid:400 tid:111 priority:10 policy:8
+t:0x1a01f360 CPU:00 THREAD          :THREADY            pid:400 tid:111 priority:10 policy:8
+t:0x1a02b6b0 CPU:00 THREAD          :THRUNNING          pid:400 tid:111 priority:10 policy:8
+t:0x1a0500a0 CPU:00 THREAD          :THDESTROY          pid:400 tid:111 priority:10 policy:8
+t:0x1ae9e260 CPU:00 THREAD          :THCREATE           pid:400 tid:112 priority:10 policy:8
+t:0x1aeaa5b0 CPU:00 THREAD          :THREADY            pid:400 tid:112 priority:10 policy:8
+t:0x1aeb6900 CPU:00 THREAD          :THRUNNING          pid:400 tid:112 priority:10 policy:8
+t:0x1aedb2f0 CPU:00 THREAD          :THDESTROY          pid:400 tid:112 priority:10 policy:8
+t:0x1bd294b0 CPU:00 THREAD          :THCREATE           pid:400 tid:113 priority:10 policy:8
+t:0x1bd35800 CPU:00 THREAD          :THREADY            pid:400 tid:113 priority:10 policy:8
+t:0x1bd41b50 CPU:00 THREAD          :THRUNNING          pid:400 tid:113 priority:10 policy:8
+t:0x1bd66540 CPU:00 THREAD          :THDESTROY          pid:400 tid:113 priority:10 policy:8
+t:0x1cbb4700 CPU:00 THREAD          :THCREATE           pid:400 tid:114 priority:10 policy:8
+t:0x1cbc0a50 CPU:00 THREAD          :THREADY            pid:400 tid:114 priority:10 policy:8
+t:0x1cbccda0 CPU:00 THREAD          :THRUNNING          pid:400 tid:114 priority:10 policy:8
+t:0x1cbf1790 CPU:00 THREAD          :THDESTROY          pid:400 tid:114 priority:10 policy:8
+t:0x1da3f950 CPU:00 THREAD          :THCREATE           pid:400 tid:115 priority:10 policy:8
+t:0x1da4bca0 CPU:00 THREAD          :THREADY            pid:400 tid:115 priority:10 policy:8
+t:0x1da57ff0 CPU:00 THREAD          :THRUNNING          pid:400 tid:115 priority:10 policy:8
+t:0x1da7c9e0 CPU:00 THREAD          :THDESTROY          pid:400 tid:115 priority:10 policy:8
+t:0x1e8caba0 CPU:00 THREAD          :THCREATE           pid:400 tid:116 priority:10 policy:8
+t:0x1e8d6ef0 CPU:00 THREAD          :THREADY            pid:400 tid:116 priority:10 policy:8
+t:0x1e8e3240 CPU:00 THREAD          :THRUNNING          pid:400 tid:116 priority:10 policy:8
+t:0x1e907c30 CPU:00 THREAD          :THDESTROY          pid:400 tid:116 priority:10 policy:8
+t:0x1f755df0 CPU:00 THREAD          :THCREATE           pid:400 tid:117 priority:10 policy:8
+t:0x1f762140 CPU:00 THREAD          :THREADY            pid:400 tid:117 priority:10 policy:8
+t:0x1f76e490 CPU:00 THREAD          :THRUNNING          pid:400 tid:117 priority:10 policy:8
+t:0x1f792e80 CPU:00 THREAD          :THDESTROY          pid:400 tid:117 priority:10 policy:8
+t:0x205e1040 CPU:00 THREAD          :THCREATE           pid:400 tid:118 priority:10 policy:8
+t:0x205ed390 CPU:00 THREAD          :THREADY            pid:400 tid:118 priority:10 policy:8
+t:0x205f96e0 CPU:00 THREAD          :THRUNNING          pid:400 tid:118 priority:10 policy:8
+t:0x2061e0d0 CPU:00 THREAD          :THDESTROY          pid:400 tid:118 priority:10 policy:8
+t:0x2146c290 CPU:00 THREAD          :THCREATE           pid:400 tid:119 priority:10 policy:8
+t:0x214785e0 CPU:00 THREAD          :THREADY            pid:400 tid:119 priority:10 policy:8
+t:0x21484930 CPU:00 THREAD          :THRUNNING          pid:400 tid:119 priority:10 policy:8
+t:0x214a9320 CPU:00 THREAD          :THDESTROY          pid:400 tid:119 priority:10 policy:8
+t:0x222f74e0 CPU:00 THREAD          :THCREATE           pid:400 tid:120 priority:10 policy:8
+t:0x22303830 CPU:00 THREAD          :THREADY            pid:400 tid:120 priority:10 policy:8
+t:0x2230fb80 CPU:00 THREAD          :THRUNNING          pid:400 tid:120 priority:10 policy:8
+t:0x22334570 CPU:00 THREAD          :THDESTROY          pid:400 tid:120 priority:10 policy:8
+t:0x23182730 CPU:00 THREAD          :THCREATE           pid:400 tid:121 priority:10 policy:8
+t:0x2318ea80 CPU:00 THREAD          :THREADY            pid:400 tid:121 priority:10 policy:8
+t:0x2319add0 CPU:00 THREAD          :THRUNNING          pid:400 tid:121 priority:10 policy:8
+t:0x231bf7c0 CPU:00 THREAD          :THDESTROY          pid:400 tid:121 priority:10 policy:8
+t:0x2400d980 CPU:00 THREAD          :THCREATE           pid:400 tid:122 priority:10 policy:8
+t:0x24019cd0 CPU:00 THREAD          :THREADY            pid:400 tid:122 priority:10 policy:8
+t:0x24026020 CPU:00 THREAD          :THRUNNING          pid:400 tid:122 priority:10 policy:8
+t:0x2404aa10 CPU:00 THREAD          :THDESTROY          pid:400 tid:122 priority:10 policy:8
+t:0x24e98bd0 CPU:00 THREAD          :THCREATE           pid:400 tid:123 priority:10 policy:8
+t:0x24ea4f20 CPU:00 THREAD          :THREADY            pid:400 tid:123 priority:10 policy:8
+t:0x24eb1270 CPU:00 THREAD          :THRUNNING          pid:400 tid:123 priority:10 policy:8
+t:0x24ed5c60 CPU:00 THREAD          :THDESTROY          pid:400 tid:123 priority:10 policy:8
+t:0x25d23e20 CPU:00 THREAD          :THCREATE           pid:400 tid:124 priority:10 policy:8
+t:0x25d30170 CPU:00 THREAD          :THREADY            pid:400 tid:124 priority:10 policy:8
+t:0x25d3c4c0 CPU:00 THREAD          :THRUNNING          pid:400 tid:124 priority:10 policy:8
+t:0x25d60eb0 CPU:00 THREAD          :THDESTROY          pid:400 tid:124 priority:10 policy:8
+t:0x26baf070 CPU:00 THREAD          :THCREATE           pid:400 tid:125 priority:10 policy:8
+t:0x26bbb3c0 CPU:00 THREAD          :THREADY            pid:400 tid:125 priority:10 policy:8
+t:0x26bc7710 CPU:00 THREAD          :THRUNNING          pid:400 tid:125 priority:10 policy:8
+t:0x26bec100 CPU:00 THREAD          :THDESTROY          pid:400 tid:125 priority:10 policy:8
+t:0x27a3a2c0 CPU:00 THREAD          :THCREATE           pid:400 tid:126 priority:10 policy:8
+t:0x27a46610 CPU:00 THREAD          :THREADY            pid:400 tid:126 priority:10 policy:8
+t:0x27a52960 CPU:00 THREAD          :THRUNNING          pid:400 tid:126 priority:10 policy:8
+t:0x27a77350 CPU:00 THREAD          :THDESTROY          pid:400 tid:126 priority:10 policy:8
+t:0x288c5510 CPU:00 THREAD          :THCREATE           pid:400 tid:127 priority:10 policy:8
+t:0x288d1860 CPU:00 THREAD          :THREADY            pid:400 tid:127 priority:10 policy:8
+t:0x288ddbb0 CPU:00 THREAD          :THRUNNING          pid:400 tid:127 priority:10 policy:8
+t:0x289025a0 CPU:00 THREAD          :THDESTROY          pid:400 tid:127 priority:10 policy:8
+t:0x29750760 CPU:00 THREAD          :THCREATE           pid:400 tid:128 priority:10 policy:8
+t:0x2975cab0 CPU:00 THREAD          :THREADY            pid:400 tid:128 priority:10 policy:8
+t:0x29768e00 CPU:00 THREAD          :THRUNNING          pid:400 tid:128 priority:10 policy:8
+t:0x2978d7f0 CPU:00 THREAD          :THDESTROY          pid:400 tid:128 priority:10 policy:8
+t:0x2a5db9b0 CPU:00 THREAD          :THCREATE           pid:400 tid:129 priority:10 policy:8
+t:0x2a5e7d00 CPU:00 THREAD          :THREADY            pid:400 tid:129 priority:10 policy:8
+t:0x2a5f4050 CPU:00 THREAD          :THRUNNING          pid:400 tid:129 priority:10 policy:8
+t:0x2a618a40 CPU:00 THREAD          :THDESTROY          pid:400 tid:129 priority:10 policy:8
+t:0x2b466c00 CPU:00 THREAD          :THSTOPPED          pid:400 tid:1 priority:50 policy:8
+t:0x2b466c00 CPU:00 THREAD          :THDESTROY          pid:400 tid:1 priority:50 policy:8
